@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Auth screens share src/components/auth-layout.tsx (split panel on lg+, centered max-w form) — one place to keep sign-in/sign-up consistent.
+- Theme is monochrome; dark mode is the `.dark` class on <html>, saved in localStorage "scorek-theme" — no theme library needed.
