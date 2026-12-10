@@ -31,3 +31,8 @@ use the editor.
 
 - Auth screens share src/components/auth-layout.tsx (split panel on lg+, centered max-w form) — one place to keep sign-in/sign-up consistent.
 - Theme is monochrome; dark mode is the `.dark` class on <html>, saved in localStorage "scorek-theme" — no theme library needed.
+- Signed-in screens live under the pathless `src/routes/_shell` layout, wrapped by `src/components/app-shell.tsx` (sidebar + top bar) — one shell for every app page.
+- Shared app UI (Card, StatCard, Badge, Btn, Skeleton, EmptyState, ErrorState) lives in `src/components/app-ui.tsx`; reuse it instead of styling per screen.
+- Theme choice (light/dark/system) goes through `src/lib/theme.ts` so auth and app screens stay in sync.
+- Dark feature cards use the `hero` token, not `panel`: `panel` inverts in dark mode (auth side panel), `hero` stays dark.
+- App screen data comes from `src/lib/mock-data.ts` until real APIs are wired; keep the same shapes when swapping.

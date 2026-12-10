@@ -10,12 +10,22 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ShellRouteImport } from './routes/_shell'
 import { Route as SigninRouteImport } from './routes/signin'
 import { Route as SignupRouteImport } from './routes/signup'
+import { Route as ShellArenaRouteImport } from './routes/_shell/arena'
+import { Route as ShellDashboardRouteImport } from './routes/_shell/dashboard'
+import { Route as ShellLeaderboardRouteImport } from './routes/_shell/leaderboard'
+import { Route as ShellProfileRouteImport } from './routes/_shell/profile'
+import { Route as ShellProgressRouteImport } from './routes/_shell/progress'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ShellRoute = ShellRouteImport.update({
+  id: '/_shell',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SigninRoute = SigninRouteImport.update({
@@ -28,33 +38,101 @@ const SignupRoute = SignupRouteImport.update({
   path: '/signup',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ShellArenaRoute = ShellArenaRouteImport.update({
+  id: '/arena',
+  path: '/arena',
+  getParentRoute: () => ShellRoute,
+} as any)
+const ShellDashboardRoute = ShellDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => ShellRoute,
+} as any)
+const ShellLeaderboardRoute = ShellLeaderboardRouteImport.update({
+  id: '/leaderboard',
+  path: '/leaderboard',
+  getParentRoute: () => ShellRoute,
+} as any)
+const ShellProfileRoute = ShellProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => ShellRoute,
+} as any)
+const ShellProgressRoute = ShellProgressRouteImport.update({
+  id: '/progress',
+  path: '/progress',
+  getParentRoute: () => ShellRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/signin': typeof SigninRoute
   '/signup': typeof SignupRoute
+  '/arena': typeof ShellArenaRoute
+  '/dashboard': typeof ShellDashboardRoute
+  '/leaderboard': typeof ShellLeaderboardRoute
+  '/profile': typeof ShellProfileRoute
+  '/progress': typeof ShellProgressRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/signin': typeof SigninRoute
   '/signup': typeof SignupRoute
+  '/arena': typeof ShellArenaRoute
+  '/dashboard': typeof ShellDashboardRoute
+  '/leaderboard': typeof ShellLeaderboardRoute
+  '/profile': typeof ShellProfileRoute
+  '/progress': typeof ShellProgressRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_shell': typeof ShellRouteWithChildren
   '/signin': typeof SigninRoute
   '/signup': typeof SignupRoute
+  '/_shell/arena': typeof ShellArenaRoute
+  '/_shell/dashboard': typeof ShellDashboardRoute
+  '/_shell/leaderboard': typeof ShellLeaderboardRoute
+  '/_shell/profile': typeof ShellProfileRoute
+  '/_shell/progress': typeof ShellProgressRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/signin' | '/signup'
+  fullPaths:
+    | '/'
+    | '/signin'
+    | '/signup'
+    | '/arena'
+    | '/dashboard'
+    | '/leaderboard'
+    | '/profile'
+    | '/progress'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/signin' | '/signup'
-  id: '__root__' | '/' | '/signin' | '/signup'
+  to:
+    | '/'
+    | '/signin'
+    | '/signup'
+    | '/arena'
+    | '/dashboard'
+    | '/leaderboard'
+    | '/profile'
+    | '/progress'
+  id:
+    | '__root__'
+    | '/'
+    | '/_shell'
+    | '/signin'
+    | '/signup'
+    | '/_shell/arena'
+    | '/_shell/dashboard'
+    | '/_shell/leaderboard'
+    | '/_shell/profile'
+    | '/_shell/progress'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ShellRoute: typeof ShellRouteWithChildren
   SigninRoute: typeof SigninRoute
   SignupRoute: typeof SignupRoute
 }
@@ -66,6 +144,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_shell': {
+      id: '/_shell'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof ShellRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/signin': {
@@ -82,11 +167,65 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SignupRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_shell/arena': {
+      id: '/_shell/arena'
+      path: '/arena'
+      fullPath: '/arena'
+      preLoaderRoute: typeof ShellArenaRouteImport
+      parentRoute: typeof ShellRoute
+    }
+    '/_shell/dashboard': {
+      id: '/_shell/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof ShellDashboardRouteImport
+      parentRoute: typeof ShellRoute
+    }
+    '/_shell/leaderboard': {
+      id: '/_shell/leaderboard'
+      path: '/leaderboard'
+      fullPath: '/leaderboard'
+      preLoaderRoute: typeof ShellLeaderboardRouteImport
+      parentRoute: typeof ShellRoute
+    }
+    '/_shell/profile': {
+      id: '/_shell/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof ShellProfileRouteImport
+      parentRoute: typeof ShellRoute
+    }
+    '/_shell/progress': {
+      id: '/_shell/progress'
+      path: '/progress'
+      fullPath: '/progress'
+      preLoaderRoute: typeof ShellProgressRouteImport
+      parentRoute: typeof ShellRoute
+    }
   }
 }
 
+interface ShellRouteChildren {
+  ShellArenaRoute: typeof ShellArenaRoute
+  ShellDashboardRoute: typeof ShellDashboardRoute
+  ShellLeaderboardRoute: typeof ShellLeaderboardRoute
+  ShellProfileRoute: typeof ShellProfileRoute
+  ShellProgressRoute: typeof ShellProgressRoute
+}
+
+const ShellRouteChildren: ShellRouteChildren = {
+  ShellArenaRoute: ShellArenaRoute,
+  ShellDashboardRoute: ShellDashboardRoute,
+  ShellLeaderboardRoute: ShellLeaderboardRoute,
+  ShellProfileRoute: ShellProfileRoute,
+  ShellProgressRoute: ShellProgressRoute,
+}
+
+const ShellRouteWithChildren = ShellRoute._addFileChildren(ShellRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ShellRoute: ShellRouteWithChildren,
   SigninRoute: SigninRoute,
   SignupRoute: SignupRoute,
 }

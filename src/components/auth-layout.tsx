@@ -1,31 +1,20 @@
 import { Link } from "@tanstack/react-router";
-import { useEffect, useState, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
+import { useTheme } from "@/lib/theme";
 
-function useTheme() {
-  const [dark, setDark] = useState(false);
-  useEffect(() => {
-    setDark(localStorage.getItem("scorek-theme") === "dark");
-  }, []);
-  useEffect(() => {
-    document.documentElement.classList.toggle("dark", dark);
-    localStorage.setItem("scorek-theme", dark ? "dark" : "light");
-  }, [dark]);
-  return [dark, setDark] as const;
-}
-
-export function Logo({ className = "" }: { className?: string }) {
+export function Logo({ className = "", compact = false }: { className?: string; compact?: boolean }) {
   return (
     <span className={`inline-flex items-center gap-2.5 font-display text-2xl font-extrabold tracking-tight ${className}`}>
       <svg viewBox="0 0 24 24" className="size-6 text-brand" aria-hidden="true">
         <path fill="none" stroke="currentColor" strokeWidth="6" strokeLinecap="round" d="M6 6l12 12M18 6L6 18" />
       </svg>
-      Scorek
+      {compact ? <span className="sr-only">Scorek</span> : "Scorek"}
     </span>
   );
 }
 
 export function AuthLayout({ children }: { children: ReactNode }) {
-  const [dark, setDark] = useTheme();
+  const { dark, setTheme } = useTheme();
   const [lang, setLang] = useState<"EN" | "AR">("EN");
   return (
     <div className="grid min-h-screen bg-background text-foreground lg:grid-cols-[1.1fr_1fr]">
@@ -67,7 +56,7 @@ export function AuthLayout({ children }: { children: ReactNode }) {
                 </button>
               ))}
             </div>
-            <button type="button" onClick={() => setDark(!dark)} aria-label="Toggle theme"
+            <button type="button" onClick={() => setTheme(dark ? "light" : "dark")} aria-label="Toggle theme"
               className="grid size-9 place-items-center rounded-full border border-border text-foreground transition-colors hover:bg-accent">
               {dark ? (
                 <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg>

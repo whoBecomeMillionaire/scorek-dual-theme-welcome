@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { AuthLayout, Field, PhoneInput, primaryBtn } from "@/components/auth-layout";
 
 export const Route = createFileRoute("/signin")({
@@ -16,11 +16,12 @@ export const Route = createFileRoute("/signin")({
 });
 
 function SignIn() {
+  const navigate = useNavigate();
   return (
     <AuthLayout>
       <h1 className="font-display text-4xl font-extrabold tracking-tight">Welcome back</h1>
       <p className="mt-2 text-muted-foreground">Sign in with your mobile number to keep playing.</p>
-      <form className="mt-10 space-y-6" onSubmit={(e) => e.preventDefault()}>
+      <form className="mt-10 space-y-6" onSubmit={(e) => { e.preventDefault(); navigate({ to: "/dashboard" }); }}>
         <Field label="Mobile number"><PhoneInput /></Field>
         <button type="submit" className={primaryBtn}>Sign in</button>
       </form>
