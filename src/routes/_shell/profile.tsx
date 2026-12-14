@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { Award, ChevronRight, Crown, Phone, Receipt, TimerOff, User } from "lucide-react";
@@ -78,7 +78,7 @@ function Profile() {
             <Badge tone="neutral">{user.plan} plan</Badge>
             <h3 className="relative mt-4 font-display text-2xl font-extrabold">Unlock every mode</h3>
             <p className="relative mt-1 text-sm text-hero-foreground/70">You're on {user.planNote}. Go Pro for unlimited games, Section Sprints and the Full 120.</p>
-            <button type="button" className="relative mt-5 inline-flex h-11 items-center gap-2 rounded-xl bg-gold px-5 text-sm font-bold text-black shadow-lg shadow-gold/30 transition-all hover:opacity-90 active:scale-[0.98]"><Crown className="size-4" />Upgrade to Pro</button>
+            <Link to="/upgrade" className="relative mt-5 inline-flex h-11 items-center gap-2 rounded-xl bg-gold px-5 text-sm font-bold text-hero shadow-lg shadow-gold/30 transition-all hover:opacity-90 active:scale-[0.98]"><Crown className="size-4" />Upgrade to Pro</Link>
           </div>
           <Card>
             <CardHeader title="Achievements" subtitle={`${q.data.badges.filter((b) => b.earned).length} earned`} />

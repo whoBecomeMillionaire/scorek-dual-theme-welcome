@@ -24,6 +24,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   useEffect(() => setCollapsed(localStorage.getItem("scorek-sidebar") === "1"), []);
   const toggle = () => { localStorage.setItem("scorek-sidebar", collapsed ? "0" : "1"); setCollapsed(!collapsed); };
   const current = NAV.find((n) => path.startsWith(n.to));
+  const pageTitle = current?.label ?? (path.startsWith("/payment") ? "Payment" : path.startsWith("/upgrade") ? "Upgrade to Pro" : "Scorek");
 
   return (
     <div className="flex min-h-screen w-full bg-surface text-foreground">
@@ -61,7 +62,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         <header className="sticky top-0 z-20 border-b border-border bg-background/80 backdrop-blur-lg">
           <div className="mx-auto flex h-16 max-w-[1400px] items-center gap-3 px-4 sm:px-8">
             <Link to="/dashboard" className="md:hidden" aria-label="Scorek home"><Logo compact className="text-lg" /></Link>
-            <h2 className="truncate font-display text-lg font-bold">{current?.label}</h2>
+            <h2 className="truncate font-display text-lg font-bold">{pageTitle}</h2>
             <div className="ml-auto flex items-center gap-2">
               <label className="relative hidden lg:block">
                 <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />

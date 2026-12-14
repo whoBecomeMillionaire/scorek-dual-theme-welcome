@@ -16,8 +16,10 @@ import { Route as SignupRouteImport } from './routes/signup'
 import { Route as ShellArenaRouteImport } from './routes/_shell/arena'
 import { Route as ShellDashboardRouteImport } from './routes/_shell/dashboard'
 import { Route as ShellLeaderboardRouteImport } from './routes/_shell/leaderboard'
+import { Route as ShellPaymentRouteImport } from './routes/_shell/payment'
 import { Route as ShellProfileRouteImport } from './routes/_shell/profile'
 import { Route as ShellProgressRouteImport } from './routes/_shell/progress'
+import { Route as ShellUpgradeRouteImport } from './routes/_shell/upgrade'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -53,6 +55,11 @@ const ShellLeaderboardRoute = ShellLeaderboardRouteImport.update({
   path: '/leaderboard',
   getParentRoute: () => ShellRoute,
 } as any)
+const ShellPaymentRoute = ShellPaymentRouteImport.update({
+  id: '/payment',
+  path: '/payment',
+  getParentRoute: () => ShellRoute,
+} as any)
 const ShellProfileRoute = ShellProfileRouteImport.update({
   id: '/profile',
   path: '/profile',
@@ -63,6 +70,11 @@ const ShellProgressRoute = ShellProgressRouteImport.update({
   path: '/progress',
   getParentRoute: () => ShellRoute,
 } as any)
+const ShellUpgradeRoute = ShellUpgradeRouteImport.update({
+  id: '/upgrade',
+  path: '/upgrade',
+  getParentRoute: () => ShellRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -71,8 +83,10 @@ export interface FileRoutesByFullPath {
   '/arena': typeof ShellArenaRoute
   '/dashboard': typeof ShellDashboardRoute
   '/leaderboard': typeof ShellLeaderboardRoute
+  '/payment': typeof ShellPaymentRoute
   '/profile': typeof ShellProfileRoute
   '/progress': typeof ShellProgressRoute
+  '/upgrade': typeof ShellUpgradeRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -81,8 +95,10 @@ export interface FileRoutesByTo {
   '/arena': typeof ShellArenaRoute
   '/dashboard': typeof ShellDashboardRoute
   '/leaderboard': typeof ShellLeaderboardRoute
+  '/payment': typeof ShellPaymentRoute
   '/profile': typeof ShellProfileRoute
   '/progress': typeof ShellProgressRoute
+  '/upgrade': typeof ShellUpgradeRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -93,8 +109,10 @@ export interface FileRoutesById {
   '/_shell/arena': typeof ShellArenaRoute
   '/_shell/dashboard': typeof ShellDashboardRoute
   '/_shell/leaderboard': typeof ShellLeaderboardRoute
+  '/_shell/payment': typeof ShellPaymentRoute
   '/_shell/profile': typeof ShellProfileRoute
   '/_shell/progress': typeof ShellProgressRoute
+  '/_shell/upgrade': typeof ShellUpgradeRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -105,8 +123,10 @@ export interface FileRouteTypes {
     | '/arena'
     | '/dashboard'
     | '/leaderboard'
+    | '/payment'
     | '/profile'
     | '/progress'
+    | '/upgrade'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -115,8 +135,10 @@ export interface FileRouteTypes {
     | '/arena'
     | '/dashboard'
     | '/leaderboard'
+    | '/payment'
     | '/profile'
     | '/progress'
+    | '/upgrade'
   id:
     | '__root__'
     | '/'
@@ -126,8 +148,10 @@ export interface FileRouteTypes {
     | '/_shell/arena'
     | '/_shell/dashboard'
     | '/_shell/leaderboard'
+    | '/_shell/payment'
     | '/_shell/profile'
     | '/_shell/progress'
+    | '/_shell/upgrade'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -188,6 +212,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ShellLeaderboardRouteImport
       parentRoute: typeof ShellRoute
     }
+    '/_shell/payment': {
+      id: '/_shell/payment'
+      path: '/payment'
+      fullPath: '/payment'
+      preLoaderRoute: typeof ShellPaymentRouteImport
+      parentRoute: typeof ShellRoute
+    }
     '/_shell/profile': {
       id: '/_shell/profile'
       path: '/profile'
@@ -202,6 +233,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ShellProgressRouteImport
       parentRoute: typeof ShellRoute
     }
+    '/_shell/upgrade': {
+      id: '/_shell/upgrade'
+      path: '/upgrade'
+      fullPath: '/upgrade'
+      preLoaderRoute: typeof ShellUpgradeRouteImport
+      parentRoute: typeof ShellRoute
+    }
   }
 }
 
@@ -209,16 +247,20 @@ interface ShellRouteChildren {
   ShellArenaRoute: typeof ShellArenaRoute
   ShellDashboardRoute: typeof ShellDashboardRoute
   ShellLeaderboardRoute: typeof ShellLeaderboardRoute
+  ShellPaymentRoute: typeof ShellPaymentRoute
   ShellProfileRoute: typeof ShellProfileRoute
   ShellProgressRoute: typeof ShellProgressRoute
+  ShellUpgradeRoute: typeof ShellUpgradeRoute
 }
 
 const ShellRouteChildren: ShellRouteChildren = {
   ShellArenaRoute: ShellArenaRoute,
   ShellDashboardRoute: ShellDashboardRoute,
   ShellLeaderboardRoute: ShellLeaderboardRoute,
+  ShellPaymentRoute: ShellPaymentRoute,
   ShellProfileRoute: ShellProfileRoute,
   ShellProgressRoute: ShellProgressRoute,
+  ShellUpgradeRoute: ShellUpgradeRoute,
 }
 
 const ShellRouteWithChildren = ShellRoute._addFileChildren(ShellRouteChildren)
