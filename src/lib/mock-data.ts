@@ -73,3 +73,13 @@ export async function fetchMock<T>(data: T): Promise<T> {
   await wait(450);
   return data;
 }
+
+export type Question = { id: string; section: string; text: string; options: string[]; answer: number };
+export const sampleGame = {
+  mode: "Launch", total: 24, startAt: 5, seconds: 20 * 60,
+  questions: [
+    { id: "q6", section: "S2.4 Data", text: "In 80 test runs, a museum audio guide recommended the history theme 28 times. Using this experimental probability, about how many history-theme recommendations should be expected in 200 runs?", options: ["70 recommendations", "35 recommendations", "28 recommendations", "56 recommendations"], answer: 0 },
+    { id: "q7", section: "S2.1 Arithmetic", text: "A shop sells 3 notebooks for 12 SAR. How much do 7 notebooks cost at the same price?", options: ["21 SAR", "28 SAR", "24 SAR", "32 SAR"], answer: 1 },
+    { id: "q8", section: "S1.1 Semantic", text: "Choose the pair that best matches the relationship: Pen : Write", options: ["Knife : Cut", "Book : Shelf", "Car : Road", "Lamp : Light bulb"], answer: 0 },
+  ] as Question[],
+};

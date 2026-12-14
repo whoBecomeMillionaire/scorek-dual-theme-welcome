@@ -89,7 +89,7 @@ function ModeCard({ mode, featured }: { mode: Mode; featured?: boolean }) {
         <span className="inline-flex items-center gap-1"><Clock className="size-3.5" />{mode.minutes} min</span>
         <span className="inline-flex items-center gap-1"><Users className="size-3.5" />{mode.players}</span>
       </div>
-      <Btn variant={locked ? "outline" : "primary"} disabled={locked} className="relative mt-6 w-full"><CtaIcon className="size-4" />{cta[0]}</Btn>
+      {locked ? <Btn variant="outline" disabled className="relative mt-6 w-full"><CtaIcon className="size-4" />{cta[0]}</Btn> : <Link to="/play" className="relative mt-6 inline-flex h-10 w-full items-center justify-center gap-2 rounded-xl bg-brand-gradient px-4 text-sm font-semibold text-white shadow-md shadow-brand/25 transition-opacity hover:opacity-90"><CtaIcon className="size-4" />{cta[0]}</Link>}
     </div>
   );
 }
